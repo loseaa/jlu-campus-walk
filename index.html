@@ -21,10 +21,33 @@ body.photo #hud>*:not(#snap),body.photo #markers,body.modal #hud,body.modal #mar
 #hud{--pad:15px}#tips,#clock,#top button#lock,#aim{display:none}#loc strong{font-size:17px}#loc small{font-size:10px}#loc{gap:7px}#loc .sun{width:33px;height:33px}#loc svg{width:21px;height:21px}#top{gap:5px}#top button.round{width:34px;height:34px}svg{width:18px;height:18px}#mapButton{width:90px;height:90px}#bottom{top:72px;bottom:auto;align-items:flex-start;gap:9px}#task{padding:7px 10px;border-radius:11px;max-width:165px}#task strong{font-size:11px}#task small{font-size:10px;margin:0}#task svg,#task span:last-child{display:none}#toast{top:25%}#act{left:auto;right:17px;bottom:42px;transform:none;font-size:14px;min-height:46px;padding:10px 15px}#act kbd{display:none}#act{max-width:51vw}#seatbar{bottom:100px;right:17px;left:auto;transform:none}#stick{pointer-events:auto;display:grid;place-items:center;bottom:30px;left:22px;border-radius:50%;width:106px;height:106px;border:1px solid #fff9;background:#2137484f;touch-action:none}#stick i{border-radius:50%;width:46px;height:46px;background:#fff8eab8;box-shadow:var(--shadow);pointer-events:none}#sheet{padding:21px}#debug{font-size:11px;right:12px;top:117px}#content .list button{flex-basis:88px;font-size:13px;padding:9px 6px}#sheet.talk p{font-size:14px}#sheet.talk{margin-bottom:1vh}#shade{padding:11px}
 }
 @media(max-height:535px){#mapButton{width:65px;height:65px}#bottom{top:65px}#sheet.talk{max-height:70dvh}#stick{width:88px;height:88px;bottom:18px}#loc small{display:none}}
+#veil{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;opacity:0;background:radial-gradient(ellipse at 50% 40%,#fffaed,#e7e6d4);color:#304e4c;letter-spacing:.18em;font-size:16px;font-weight:600;touch-action:none}
+#veil svg{width:34px;height:34px;color:#ac7835;stroke-width:1.35}
+#content .zoomBar{display:flex;position:absolute;right:60px;top:18px;border-radius:12px;overflow:hidden;background:#e7e9d9}
+#content .zoomBar button{font-size:17px;padding:0;width:37px;height:32px;border-radius:0;margin:0;justify-content:center}
+#content .zoomBar button:nth-child(2){font-size:13px;font-variant-numeric:tabular-nums;width:51px}
+#content .zoomBar button:hover{background:#e1e4cf;transform:none}
+#content .zoomBar button:disabled{opacity:.38;cursor:default}
+#mapHint{font-size:13px;color:#48635d}
+#mapHint[data-warn]{color:#984124}
+#atlas{touch-action:none;cursor:crosshair}
+#content #shortcuts{display:grid;grid-template-columns:repeat(3,1fr)}
+#content #shortcuts button{font-size:14px;margin:0;padding:9px 6px;min-width:0}
+@media(max-width:620px){
+ #content #shortcuts button{font-size:12px;padding:10px 1px;white-space:normal;line-height:1.4;text-align:center}
+ #content .zoomBar{right:55px;top:16px}
+ #content .zoomBar button{width:29px;height:31px}
+ #content .zoomBar button:nth-child(2){width:36px}
+ #sheet.wide:has(#atlas){padding:17px}
+ #sheet.wide:has(#atlas) #content>small{display:none}
+ #sheet.wide:has(#atlas) h2{font-size:19px;margin-top:0}
+ #mapHint{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){#sheet{animation:none}}
 </style></head><body>
 <div id="markers"></div>
 <div id="hud">
-<div id="loc" class="flex"><span class="sun" data-icon="horizon"></span><div><strong id="spot">五月花广场</strong><small>吉林大学　·　前卫南区</small></div></div>
+<div id="loc" class="flex"><span class="sun" data-icon="horizon"></span><div><strong id="spot">日新楼</strong><small>吉林大学　·　前卫南区</small></div></div>
 <div id="clock" class="glass"><span data-icon="sun"></span><span id="time">16:30</span><i></i><span id="dir">东</span></div>
 <div id="top" class="flex"></div>
 <div id="bottom"><button id="mapButton" title="校园地图 M" aria-label="校园地图"><canvas id="mini" width="300" height="300"></canvas></button>
@@ -36,5 +59,6 @@ body.photo #hud>*:not(#snap),body.photo #markers,body.modal #hud,body.modal #mar
 <div id="toast" class="glass" hidden role="status"></div><div id="debug" class="glass" hidden></div>
 </div>
 <div id="shade" hidden><section id="sheet" role="dialog" aria-modal="true" aria-labelledby="heading"><button id="close" data-icon="x" title="关闭" aria-label="关闭"></button><div id="content"></div></section></div>
+<div id="veil" hidden role="status"><i data-icon="horizon"></i><span id="destination"></span></div>
 <div id="boot"><small>吉林大学　前卫南区</small><h1>晴日手记</h1><i></i><span id="notice">正在铺开校园地图…</span></div>
-<script>/*payload*/</script><script src="app.js"></script></body></html>
+<script>/*payload*/</script><script src="app.js?v=808097b143a4"></script></body></html>
