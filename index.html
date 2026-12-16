@@ -182,6 +182,16 @@ body.photo #hud>*:not(#snap),body.photo #markers,body.modal #hud,body.modal #mar
  #sheet.settings{padding:16px 13px}
  #content .prefChoices button{padding:7px}
 }
+#boot #notice{font-size:15px;line-height:1.65;letter-spacing:.04em;text-align:center;max-width:90vw;overflow-wrap:anywhere}
+#veil #travelAside{font-size:13px;letter-spacing:.05em;font-weight:500;color:#54706c}
+.spawn #content #spawnAside{margin:11px 0 0;text-align:center;font-size:14px;line-height:1.55;color:#ffe2a3}
+.spawn #content #spawnConfirm{margin-top:9px}
+@media(max-width:600px),(max-height:650px){
+ .spawn #content #spawnAside{font-size:12px;margin-top:7px}
+ .spawn #content #spawnConfirm{margin-top:6px}
+ #boot #notice{font-size:14px;letter-spacing:0}
+}
+@media(prefers-reduced-motion:reduce){#boot i:after{animation:none;width:100%}}
 </style></head><body>
 <div id="markers"></div>
 <div id="hud">
@@ -198,6 +208,31 @@ body.photo #hud>*:not(#snap),body.photo #markers,body.modal #hud,body.modal #mar
 <div id="toast" class="glass" hidden role="status"></div><div id="debug" class="glass" hidden></div>
 </div>
 <div id="shade" hidden><section id="sheet" role="dialog" aria-modal="true" aria-labelledby="heading"><button id="close" data-icon="x" title="关闭" aria-label="关闭"></button><div id="content"></div></section></div>
-<div id="veil" hidden role="status"><i data-icon="horizon"></i><span id="destination"></span></div>
-<div id="boot"><small>吉林大学　·　校园漫游</small><h1>晴日手记</h1><i></i><span id="notice">正在铺开校园地图…</span></div>
-<script>/*payload*/</script><script src="app.js?v=4f8b07125770"></script></body></html>
+<div id="veil" hidden role="status"><i data-icon="horizon"></i><span id="destination"></span><small id="travelAside"></small></div>
+<div id="boot"><small>吉林大学　·　校园漫游</small><h1>晴日手记</h1><i></i><span id="notice" role="status">正在抢修水电，喷泉已经催了三遍……</span></div>
+<script>
+/* Run before the game bundle arrives, including on a slow connection. */
+(()=>{
+ const boot=document.getElementById('boot'),notice=document.getElementById('notice')
+ const lines=[notice.textContent,
+  '正在把长春塞回吉大地图里……',
+  '正在给停电的南区接充电宝……',
+  '正在请校徽上的天鹅去晏湖替个班……',
+  '正在给娇小长春龙办校园卡……',
+  '正在往五月花喷泉里倒桶装水……',
+  '正在帮室友区分敬信、鼎新和日新……',
+  '正在给地质宫的恐龙补录学籍……']
+ let index=0,timer
+ try{
+  const key='jlu.sunny.intro.v1'
+  index=(Number(sessionStorage.getItem(key))>>>0)%lines.length
+  sessionStorage.setItem(key,String((index+1)%lines.length))
+ }catch{}
+ notice.textContent=lines[index]
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  timer=setInterval(()=>{index=(index+1)%lines.length;notice.textContent=lines[index]},2900)
+ }
+ boot.stopLines=()=>clearInterval(timer)
+})()
+</script>
+<script>/*payload*/</script><script src="app.js?v=e080afc911f6"></script></body></html>
