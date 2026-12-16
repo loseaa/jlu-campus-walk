@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111916">
+  <title>吉大漫游 · 吉林大学中心校区</title>
+  <link rel="stylesheet" href="./style.css?v=4">
+</head>
+<body class="landing">
+  <main id="game" aria-label="吉大校园第一人称漫游">
+    <div id="viewport"></div>
+    <div class="vignette"></div>
+    <header class="masthead">
+      <button id="brand" class="identity" type="button" aria-label="吉大漫游 · 暂停">
+        <span class="seal">
+          <svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M5.5 13.5h25L18 7 5.5 13.5ZM8 25h20M6 28h24M11 16v7m7-7v7m7-7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span><b>吉大漫游</b><small>JLU CAMPUS WALK</small></span>
+      </button>
+      <div class="top-actions">
+        <button id="mapButton" type="button" class="utility"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>地图</span><kbd>M</kbd></button>
+        <button id="pauseButton" type="button" class="utility icon-only" aria-label="暂停"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5v14m6-14v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+    </header>
+
+    <section id="intro" class="intro" aria-labelledby="intro-title">
+      <p class="location"><span></span> 吉林大学 · 中心校区</p>
+      <h1 id="intro-title">吉大<span>漫游</span></h1>
+      <p class="intro-copy">从西北门出发，沿着熟悉的道路，把校园重新走一遍。</p>
+      <button id="startButton" type="button" class="primary" disabled>正在加载校园</button>
+      <p class="load-status" id="loadStatus" role="status">正在读取三维地图…</p>
+    </section>
+    <footer class="landing-footer">
+      <span>校园模型 © 张凯玄</span>
+      <button id="credits" type="button">制作与授权</button>
+    </footer>
+
+    <section id="hud" class="hud" aria-label="探索状态" hidden>
+      <div class="exploration">
+        <div class="location"><span></span><span id="areaLabel">西北门</span></div>
+        <div class="progress-row"><span>地标探索</span><strong id="progress">0 / 7</strong></div>
+        <div id="pips" class="pips"></div>
+      </div>
+      <button id="miniToggle" type="button" class="minimap" aria-label="打开校园地图"><canvas id="mini" width="256" height="256"></canvas></button>
+      <div id="navigation" class="navigation" hidden><span id="navArrow">↑</span><div><b id="navName"></b><small id="navDistance"></small></div></div>
+      <div id="worldPins" aria-hidden="true"></div>
+      <div class="reticle" aria-hidden="true"></div>
+      <div id="scanner" class="scanner" hidden>
+        <div class="scan-frame"><canvas id="scanCode" width="232" height="232" aria-label="游戏内共享单车码"></canvas></div>
+        <b>正在扫码解锁</b><small id="scanNumber"></small>
+      </div>
+      <button type="button" id="contextAction" hidden><kbd>E</kbd><span id="contextLabel"></span><span id="speed" hidden></span></button>
+      <button id="bellButton" type="button" aria-label="按车铃，提醒前方行人" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2M4 17h16M6 16v-5a6 6 0 0 1 12 0v5M10 20h4M2 10c0-2 1-4 2-5m18 5c0-2-1-4-2-5"/></svg>
+        <span>车铃</span><kbd>B</kbd>
+      </button>
+      <div id="toast" class="toast" role="status" hidden><span>发现地标</span><b id="toastName"></b></div>
+      <div class="controls desktop-controls"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span id="moveHint">移动</span><i></i><kbd>Shift</kbd><span id="runHint">快跑</span><i></i><span>鼠标环顾</span></div>
+      <div class="touch-controls">
+        <div class="joystick" id="joystick" role="group" aria-label="移动摇杆"><div id="knob"></div></div>
+        <button class="run-button" id="runButton" type="button">快跑</button>
+      </div>
+    </section>
+
+    <dialog id="mapDialog">
+      <div class="modal-head"><div><p>吉林大学 · 中心校区</p><h2>校园导览</h2></div><button class="close" type="button" data-close aria-label="关闭地图">×</button></div>
+      <div class="map-content">
+        <div class="map-board">
+          <div id="mapViewport" class="map-viewport">
+            <div id="mapPlot" class="map-plot">
+              <img src="./assets/map.webp?v=2" alt="校园道路、水面、绿地和建筑的俯视地图" draggable="false">
+              <svg class="route-layer" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><polyline id="routeHalo"/><polyline id="routeLine"/></svg>
+              <div id="markerLayer"></div><div id="placePin" hidden></div><i id="playerDot" title="当前位置"></i>
+            </div>
+          </div>
+          <div class="map-tools"><button id="mapZoomIn" type="button" aria-label="放大地图">+</button><button id="mapZoomOut" type="button" aria-label="缩小地图">−</button><button id="mapCenter" type="button" aria-label="定位到当前位置" title="当前位置">◎</button></div>
+          <div class="map-scale" aria-hidden="true"><span id="scaleLine"></span><small>200 米</small></div>
+        </div>
+        <aside>
+          <div class="map-sidebar-title"><h3>校园地标</h3><span id="mapProgress">0 / 7</span></div>
+          <div id="landmarks"></div>
+          <div class="facilities">
+            <button type="button" id="findBike" aria-pressed="false">找单车</button>
+            <button type="button" id="findSeat" aria-pressed="false">找长椅</button>
+          </div>
+          <div class="route-row"><p id="routeStatus" class="route-status" role="status">选择目的地规划路线</p><button type="button" id="clearRoute" hidden>取消导航</button></div>
+          <button id="followRoute" class="gate-button follow-route" type="button" hidden>沿路线漫游</button>
+          <button id="backToGate" class="gate-button" type="button">回到西北门</button>
+        </aside>
+      </div>
+      <div class="map-note" aria-label="图例"><span class="legend-you"></span> 当前位置 <span class="legend-road"></span> 道路与步道 <span class="legend-building"></span> 建筑 <span class="legend-water"></span> 水面</div>
+    </dialog>
+
+    <dialog id="askDialog" class="short-dialog" aria-labelledby="askTitle">
+      <div class="modal-head"><div><p id="speaker">路过的同学</p><h2 id="askTitle">同学，你想去哪儿？</h2></div><button class="close" data-close type="button" aria-label="结束问路">×</button></div>
+      <div id="askChoices"></div>
+      <p id="reply" role="status">选个地方，我帮你指路。</p>
+      <button class="gate-button follow-route" type="button" id="useDirections" hidden>按这条路线走</button>
+    </dialog>
+
+    <dialog id="pauseDialog" class="short-dialog">
+      <div class="modal-head"><div><p>吉大漫游</p><h2>漫游已暂停</h2></div><button class="close" data-close aria-label="继续漫游">×</button></div>
+      <p class="modal-copy" id="pauseHint"></p>
+      <button id="resume" class="primary" type="button">继续漫游 <span aria-hidden="true">→</span></button>
+    </dialog>
+
+    <dialog id="creditDialog" class="short-dialog">
+      <div class="modal-head"><div><p>吉大漫游</p><h2>制作与授权</h2></div><button class="close" type="button" data-close aria-label="关闭">×</button></div>
+      <p class="modal-copy">校园模型与美术 © 2026 张凯玄。H5 版重新分区和转换材质，并加入第一人称控制、碰撞与地标导航。本作品为非官方校园漫游。</p>
+      <p class="credit-links"><a href="https://github.com/ZhangKX5522/JLU-Campus-Blender" target="_blank" rel="noopener">原 Blender 项目</a><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+    </dialog>
+  </main>
+  <script>
+    if (location.protocol === 'file:') {
+      document.getElementById('startButton').textContent = '请从本地服务器打开';
+      document.getElementById('loadStatus').textContent = 'Mac 上可双击同目录的「启动吉大漫游.command」。';
+    } else {
+      import('./game.js?v=4');
+    }
+  </script>
+</body>
+</html>
