@@ -140,6 +140,48 @@ body.photo #hud>*:not(#snap),body.photo #markers,body.modal #hud,body.modal #mar
 @media(max-width:370px){#loc strong{font-size:14px}#loc .sun{display:none}#floorTools button{padding:6px 8px}}
 #atlas.localMap{background:#e7e4cf}
 @media(max-width:620px) and (orientation:portrait){#atlas.localMap{max-height:42dvh}}
+#sheet.settings{width:min(526px,100%);padding:23px 27px}
+.settings h2{margin:2px 0 13px}
+#content .preferenceTabs,#content .prefChoices{display:flex;align-items:stretch;gap:3px;padding:4px;border-radius:13px;background:#e8e9da}
+#content .preferenceTabs button,#content .prefChoices button{margin:0;flex:1;justify-content:center;text-align:center;white-space:nowrap;background:none;border-radius:10px;padding:9px 7px;line-height:1.3}
+#content .preferenceTabs [aria-pressed=true],#content .prefChoices [aria-pressed=true]{color:#fff9ec;background:#204749;box-shadow:0 1px 5px #14373918}
+#preferences{margin:10px 0 0}
+.prefRange,.prefRow{display:grid;align-items:center;font-size:14px;font-weight:590}
+.prefRange{grid-template-columns:1fr auto;line-height:1.5;cursor:pointer;padding-top:4px}
+.prefRange output{color:#256359;background:#e1ebdd;border-radius:7px;font-size:13px;padding:1px 8px;font-variant-numeric:tabular-nums}
+.prefRange input{appearance:none;-webkit-appearance:none;width:100%;margin:0;height:30px;grid-column:1/-1;cursor:pointer;touch-action:none;background:transparent}
+.prefRange input::-webkit-slider-runnable-track{height:5px;border-radius:8px;background:linear-gradient(90deg,#39746b var(--fill),#d9dece var(--fill))}
+.prefRange input::-moz-range-track{height:5px;border-radius:8px;background:linear-gradient(90deg,#39746b var(--fill),#d9dece var(--fill))}
+.prefRange input::-webkit-slider-thumb{appearance:none;width:18px;height:18px;margin-top:-6.5px;border-radius:50%;background:#234e4c;border:3px solid #fff9ec;box-shadow:0 0 0 1px #29594c66,0 1px 5px #1a433844}
+.prefRange input::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#234e4c;border:3px solid #fff9ec;box-shadow:0 0 0 1px #29594c66,0 1px 5px #1a433844}
+.prefRange input:focus-visible,#preferences button:focus-visible,.preferenceTabs button:focus-visible{outline:2px solid #c68532;outline-offset:2px;border-radius:8px}
+.prefRow{grid-template-columns:1fr auto;min-height:46px;gap:10px;border-bottom:1px solid #dbdfcf}
+#content #preferences .prefSwitch{padding:3px;width:42px;height:24px;margin:0;background:#b1bcaf;border-radius:20px}
+#content #preferences .prefSwitch[aria-checked=true]{background:#205653}
+.prefSwitch i{width:18px;height:18px;border-radius:50%;background:white;box-shadow:0 1px 3px #17251b42;transition:transform .15s ease-in}
+.prefSwitch[aria-checked=true] i{transform:translateX(18px);background:var(--gold)}
+#content .prefChoices{padding:3px;min-width:58%;margin:5px 0}
+#content .prefChoices button{font-size:13px;padding:8px 12px}
+#content .prefReset button{color:#256359;font-size:13px;font-weight:530;background:transparent;justify-content:center;padding:9px 0 0;margin:0}
+#content #preferenceNote{display:block;text-align:center;letter-spacing:0;font-weight:450;color:#697973;margin:6px 0 11px;font-size:12px}
+#sheet.settings #content>button{min-height:39px;margin-top:5px;padding:9px 13px;font-size:14px}
+.prefHelp{margin-top:12px;font-size:13px;color:#586965}
+.prefHelp summary{cursor:pointer}
+#content .prefHelp small.hint{margin-top:6px}
+@media(max-width:550px),(max-height:785px){
+ #sheet.settings{padding:17px 18px}
+ .settings h2{font-size:21px;margin:0 0 10px}
+ .settings #content>small:first-child{display:none}
+ #content .prefChoices button{padding:7px 10px;font-size:12px}
+ #preferences .prefRange{padding-top:1px}
+ .prefRow{min-height:43px}
+ #sheet.settings #content>button{padding:7px 10px}
+ .prefHelp{margin-top:9px}
+}
+@media(max-width:360px){
+ #sheet.settings{padding:16px 13px}
+ #content .prefChoices button{padding:7px}
+}
 </style></head><body>
 <div id="markers"></div>
 <div id="hud">
@@ -158,4 +200,4 @@ body.photo #hud>*:not(#snap),body.photo #markers,body.modal #hud,body.modal #mar
 <div id="shade" hidden><section id="sheet" role="dialog" aria-modal="true" aria-labelledby="heading"><button id="close" data-icon="x" title="关闭" aria-label="关闭"></button><div id="content"></div></section></div>
 <div id="veil" hidden role="status"><i data-icon="horizon"></i><span id="destination"></span></div>
 <div id="boot"><small>吉林大学　·　校园漫游</small><h1>晴日手记</h1><i></i><span id="notice">正在铺开校园地图…</span></div>
-<script>/*payload*/</script><script src="app.js?v=c9b7b20a35f5"></script></body></html>
+<script>/*payload*/</script><script src="app.js?v=4f8b07125770"></script></body></html>
