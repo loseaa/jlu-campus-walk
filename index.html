@@ -289,6 +289,7 @@ body.photo #hud>*:not(#snap),body.photo #markers,body.modal #hud,body.modal #mar
 #content #turnLook button:is(:first-child,:last-child){font-size:17px;line-height:17px;flex:.6}
 .clothes{display:flex;flex-direction:column;min-width:0}
 #rail,#rack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#rail{grid-template-columns:repeat(5,minmax(0,1fr))}
 #content #rail button{position:relative}
 #content #rail button.hasNew:after{content:'';position:absolute;right:5px;top:5px;background:#e5a041;border-radius:100%;width:6px;height:6px}
 #content #rail button[aria-pressed=true]{background:#244d4d;color:#fff3ce}
@@ -519,6 +520,48 @@ body.chase #markers .marker.beside{opacity:.57}
 }
 
 
+/* A conversation uses the actual animated room as the stage. */
+#sheet.talk.roomTalk{width:min(750px,98vw);padding:20px 25px 21px;border-radius:20px;margin:0 0 2vh;border-top:4px solid var(--person);box-shadow:0 8px 30px #12181033}
+#sheet.roomTalk h2{margin:6px 0 8px;display:flex;align-items:center;gap:13px;font-size:22px}
+#sheet.roomTalk p{margin:6px 0 14px;line-height:1.6;letter-spacing:.015em}
+#content .bond{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--person);border:1px solid currentColor;border-radius:22px;padding:3px 9px;white-space:nowrap}
+.chatActions,.homeTools{display:flex;align-items:stretch;gap:7px;flex-wrap:wrap}
+#content .chatActions button,#content .homeTools button{margin:0;text-align:center;justify-content:center;width:auto;flex:1 1 auto;line-height:1.4;padding:11px 12px}
+#content .chatActions button#byeMate{flex-grow:.2;background:transparent;border:1px solid #244a482b}
+#content .flatReward{color:#9b4b24;font-weight:700;font-size:14px;margin:0 0 14px}
+#content .flatList{display:grid;gap:7px;margin:14px 0}
+#content .flatList button{margin:0;justify-content:flex-start;padding:9px 12px;gap:12px}
+#content .flatList button.deliver{background:#f5deb0}
+#content .flatList canvas{width:42px;height:42px;border-radius:50%;box-shadow:0 0 0 2px #fff;flex-shrink:0}
+#content .flatList span{flex:1;font-size:12px;color:var(--person);line-height:1.48}
+#content .flatList span b{font-weight:720;font-size:15px}
+#content .flatList span small,.homeDetails small{display:block;color:#5f6b66;font-size:12px;font-weight:460;line-height:1.52}
+#content .flatList em{font-style:normal;font-weight:620;font-size:12px;color:var(--person)}
+#content .afterword{font-size:13px;color:#50605b;line-height:1.66}
+#content .homeTools{flex-wrap:nowrap;margin-bottom:11px}
+#content .homeTools button{width:24%;font-size:12px;gap:3px;padding:10px 3px}
+#content .homeTools svg{width:17px;height:17px}
+#content .homeDetails{font-size:13px;color:#465859;line-height:1.67}
+#content .lifePair button[data-direct][aria-pressed=true]{background:#235551;color:#fff6d9}
+#markers .matePin span{background:#275b57;color:#fff3c9;border-color:#fff7df}
+#markers .matePin.activePin span{background:#ffcb75;color:#283e37}
+#markers .matePin b{font-size:12px;padding:4px 9px}
+#markers .matePin.deliver b{background:#ffdb92;color:#223d39;font-weight:700}
+#markers .matePin.deliver span{background:#b3532e;border-color:#fff1b6}
+@media(max-width:650px){
+ #sheet.talk.roomTalk{padding:16px;margin-bottom:max(4px,env(safe-area-inset-bottom));width:100%;border-radius:17px;max-height:51dvh}
+ #sheet.roomTalk p{font-size:14px;margin:6px 0 11px}
+ #content .chatActions button{padding:10px 7px;font-size:13px;flex-basis:43%}
+ #content .flatList button{padding:8px;gap:9px}
+ #content .flatList canvas{width:35px;height:35px}
+}
+@media(max-height:525px) and (min-aspect-ratio: 13/10){
+ #sheet.talk.roomTalk{width:min(51vw,475px);justify-self:end;align-self:center;max-height:94dvh;margin:0;padding:14px 16px}
+ #sheet.roomTalk p{font-size:13px;margin:6px 0 9px}
+ #content .chatActions button{padding:8px;font-size:12px}
+ #sheet.roomTalk h2{font-size:18px;margin:4px 0}
+}
+
 </style></head><body>
 <div id="markers"></div>
 <div id="hud">
@@ -566,4 +609,4 @@ body.chase #markers .marker.beside{opacity:.57}
  boot.stopLines=()=>clearInterval(timer)
 })()
 </script>
-<script>/*payload*/</script><script src="app.js?v=bb801188e463"></script></body></html>
+<script>/*payload*/</script><script src="app.js?v=7344374c5534"></script></body></html>
