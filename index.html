@@ -562,6 +562,18 @@ body.chase #markers .marker.beside{opacity:.57}
  #sheet.roomTalk h2{font-size:18px;margin:4px 0}
 }
 
+/* Keep motion preview over the clear upper-left corner, even on short phones. */
+#content #tryMotion{position:absolute;left:12px;top:12px;width:auto;margin:0;min-height:32px;padding:5px 11px 5px 8px;display:flex;gap:4px;align-items:center;justify-content:center;background:#fff9eae8;border-radius:22px;box-shadow:0 1px 5px #21464318;font-size:12px;font-weight:630;line-height:1.28;color:#28514e}
+#content #tryMotion svg{width:14px;height:14px;fill:currentColor;stroke:none}
+#tryMotion:not([data-motion=run]) path+path,#tryMotion[data-motion=run] path:first-child{display:none}
+#content #tryMotion:not([data-motion=idle]){background:#25504f;color:#fff0ce}
+#content #rail button[data-part=style]:not([aria-pressed=true]){background:#f5dfac;color:#614927}
+#rack .swatch{filter:drop-shadow(0 1px 1px #2d302616)}
+@media(max-width:665px),(max-height:540px){
+ #content #tryMotion{left:7px;top:7px;font-size:11px;min-height:29px;padding:4px 8px 4px 5px;gap:2px}
+ #content #tryMotion svg{width:12px;height:12px}
+}
+
 </style></head><body>
 <div id="markers"></div>
 <div id="hud">
@@ -609,4 +621,4 @@ body.chase #markers .marker.beside{opacity:.57}
  boot.stopLines=()=>clearInterval(timer)
 })()
 </script>
-<script>/*payload*/</script><script src="app.js?v=73546e3ca8ea"></script></body></html>
+<script>/*payload*/</script><script src="app.js?v=8b823ccb6f6a"></script></body></html>
