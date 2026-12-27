@@ -429,6 +429,9 @@ body.photo #hud>*:not(#snap),body.photo #markers,body.modal #hud,body.modal #mar
 .shutterTrack{margin:18px auto;position:relative;height:22px;background:#254950;border-radius:20px;width:97%}
 .shutterTrack b{position:absolute;width:21.6%;height:100%;transform:translate(-50%);background:#ffce62;left:50%;outline:2px solid #946321;border-radius:8px}
 .shutterTrack i{position:absolute;width:20px;height:25px;top:-1px;left:3%;background:#6ed0fa;box-shadow:0 2px 4px #20475259;border:2px solid white;border-radius:65% 65% 56% 56%;transform:translate(-50%)}
+.wave.snowPhoto .shutterTrack{background:#29465e}
+.wave.snowPhoto .shutterTrack i{top:-3px;background:#276b90;border-radius:50%;width:28px;height:28px;display:grid;place-items:center}
+.wave.snowPhoto .shutterTrack i svg{width:22px;height:22px}
 .captures,.roundNext{display:flex;justify-content:center;gap:6px}
 .captures b{width:12px;height:12px;border-radius:100%;background:#dfd8c4}
 .captures b.yes{background:#26745d}
@@ -574,6 +577,13 @@ body.chase #markers .marker.beside{opacity:.57}
  #content #tryMotion svg{width:12px;height:12px}
 }
 
+body.winter #boot{background:radial-gradient(ellipse at 68% 78%,#446e87,#243e56 57%,#162b40)}
+body.winter #boot small{color:#c6edff}
+body.winter #boot span{color:#eff9ff}
+body.winter #loc .sun{color:#184562;background:linear-gradient(140deg,#f7fdff,#b3deec);border-color:#f3fbffb0}
+body.winter #clock svg{color:#c9eeff}
+body.winter #mapButton{border-color:#ecfaff;background:#d3e6ef}
+#content #weather button{padding-inline:clamp(6px,1.6vw,13px)}
 </style></head><body>
 <div id="markers"></div>
 <div id="hud">
@@ -600,7 +610,25 @@ body.chase #markers .marker.beside{opacity:.57}
 /* Run before the game bundle arrives, including on a slow connection. */
 (()=>{
  const boot=document.getElementById('boot'),notice=document.getElementById('notice')
- const lines=[notice.textContent,
+ let weather=new URLSearchParams(location.search).get('weather')
+ if(!['snow','heavy','frost','clear'].includes(weather)){
+  try{weather=JSON.parse(localStorage.getItem('jlu.sunny.log.v1'))?.preferences?.weather}catch{}
+ }
+ const winter=weather!=='clear'
+ if(winter){
+  document.body.classList.add('winter')
+  boot.querySelector('small').textContent='吉林大学　·　冬日漫游'
+ }
+ const lines=winter?[
+  '正在给五月花喷泉批寒假……',
+  '正在给地质宫的恐龙织围巾……',
+  '正在从雪堆里认领共享单车……',
+  '正在把室友的脚印扫成近路……',
+  '正在日新楼门口给雪人装鼻子……',
+  '正在给晏湖铺一床雪被……',
+  '正在清点寝室暖气上的手套……',
+  '正在等第一位早八同学开路……'
+ ]:[notice.textContent,
   '正在把长春塞回吉大地图里……',
   '正在给停电的南区接充电宝……',
   '正在请校徽上的天鹅去晏湖替个班……',
@@ -621,4 +649,4 @@ body.chase #markers .marker.beside{opacity:.57}
  boot.stopLines=()=>clearInterval(timer)
 })()
 </script>
-<script>/*payload*/</script><script src="app.js?v=d44673e4c3ed"></script></body></html>
+<script>/*payload*/</script><script src="app.js?v=71472b0722ab"></script></body></html>
