@@ -589,7 +589,28 @@ body.winter #mapButton{border-color:#ecfaff;background:#d3e6ef}
 #content #gateMenu[aria-expanded=true]{color:#fff5d8;background:#315780}
 #gateMenu[aria-expanded=true]:after{transform:translateY(1px) rotate(225deg)}
 #gateList{margin:10px 0;background:#305d7411;border-radius:13px;padding:10px 12px;color:#31526d}
-#gateList>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+#gateList>small{font-size:12px;font-weight:650;letter-spacing:.03em}
+#gateList>small:nth-child(2){float:right;font-weight:450;letter-spacing:0}
+#gateList>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
+#gateList>div:last-child{grid-template-columns:repeat(5,minmax(0,1fr))}
+#gateList>div:first-of-type{margin-bottom:8px}
+#gateList>div:has(button:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+#gateList>div:has(button:only-child){grid-template-columns:1fr}
+#content a.mapCredits{display:block;width:fit-content;margin:-9px 0 8px auto;border-radius:0;background:transparent;color:#526a70;padding:0 2px;font-size:10px;line-height:1.35;font-weight:450}
+#content a.mapCredits:hover{text-decoration:underline}
+@media(min-width:721px) and (min-height:620px){
+ #gateList:not([hidden])~#atlas{max-height:clamp(204px,calc(93dvh - 438px),46dvh)}
+ #gateList:not([hidden])~#atlas.localMap{max-height:clamp(204px,calc(93dvh - 394px),46dvh)}
+}
+#content #gateList button:focus-visible{outline:2px solid #3c6881;outline-offset:1px}
+@media(max-width:570px){
+ #gateList>div:last-child{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #gateList>div{gap:5px}
+ #gateList{padding:9px}
+}
+@media(max-width:366px){
+ #gateList>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 #content #gateList button{margin:0;padding:9px 2px;min-width:0;white-space:normal;justify-content:center;text-align:center;font-size:14px}
 @media(max-width:720px),(pointer:coarse){
  #content #gateList button{font-size:12px;min-height:40px}
@@ -661,4 +682,4 @@ body.winter #mapButton{border-color:#ecfaff;background:#d3e6ef}
  boot.stopLines=()=>clearInterval(timer)
 })()
 </script>
-<script>/*payload*/</script><script src="app.js?v=c6d25d30cb5c"></script></body></html>
+<script>/*payload*/</script><script src="app.js?v=af0324c76046"></script></body></html>
