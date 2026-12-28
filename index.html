@@ -584,6 +584,18 @@ body.winter #loc .sun{color:#184562;background:linear-gradient(140deg,#f7fdff,#b
 body.winter #clock svg{color:#c9eeff}
 body.winter #mapButton{border-color:#ecfaff;background:#d3e6ef}
 #content #weather button{padding-inline:clamp(6px,1.6vw,13px)}
+#content #gateMenu{flex:none;width:auto;margin:0 0 0 auto;padding:7px 14px;gap:7px;font-size:13px}
+#gateMenu:after{content:"";border-bottom:1.8px solid;border-right:1.8px solid;width:5px;height:5px;transform:translateY(-2px) rotate(45deg)}
+#content #gateMenu[aria-expanded=true]{color:#fff5d8;background:#315780}
+#gateMenu[aria-expanded=true]:after{transform:translateY(1px) rotate(225deg)}
+#gateList{margin:10px 0;background:#305d7411;border-radius:13px;padding:10px 12px;color:#31526d}
+#gateList>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+#content #gateList button{margin:0;padding:9px 2px;min-width:0;white-space:normal;justify-content:center;text-align:center;font-size:14px}
+@media(max-width:720px),(pointer:coarse){
+ #content #gateList button{font-size:12px;min-height:40px}
+ #content #gateMenu{padding:8px 9px}
+ #mapHint{font-size:12px;line-height:1.35}
+}
 </style></head><body>
 <div id="markers"></div>
 <div id="hud">
@@ -649,4 +661,4 @@ body.winter #mapButton{border-color:#ecfaff;background:#d3e6ef}
  boot.stopLines=()=>clearInterval(timer)
 })()
 </script>
-<script>/*payload*/</script><script src="app.js?v=71472b0722ab"></script></body></html>
+<script>/*payload*/</script><script src="app.js?v=c6d25d30cb5c"></script></body></html>
